@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -100,39 +100,57 @@ canvas.drag{cursor:grabbing}
 #card .row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-top:1px solid var(--line)}
 #card .row span:first-child{color:var(--mut)}
 #card .foot{font-size:11px;color:var(--mut);margin-top:10px}
+.mob-only,.menu-backdrop,.mobile-sheet,.sheet-label{display:none}
+.icon-btn{display:none;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--txt);cursor:pointer}
+.icon-btn svg{width:22px;height:22px;fill:currentColor}
+.icon-btn:hover,.icon-btn[aria-expanded="true"]{background:#1a1e1b;color:var(--green)}
 @media (max-width:760px){
   html,body{height:100%;height:100dvh;overflow:hidden}
-  body{display:flex;flex-direction:column}
-  header{flex:0 0 auto;flex-wrap:wrap;height:auto;padding:8px 12px;gap:8px;align-items:center}
-  .logo{font-size:16px;gap:8px;order:1;flex:0 0 auto}
-  .zlogo{width:36px;height:36px}
-  .status{order:2;flex:1 1 0;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
-  .tabs{order:3;margin-left:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;flex:1 1 100%;min-width:0;gap:4px;scrollbar-width:none;justify-content:space-between}
-  .tabs::-webkit-scrollbar{display:none}
-  .tabs button,.sel{min-height:40px;min-width:40px;padding:8px 10px;font-size:13px;flex:0 0 auto}
-  .modes{order:4;flex:1 1 100%;margin-left:0;justify-content:space-between}
+  body{display:flex;flex-direction:column;box-sizing:border-box;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+  header{position:relative;flex:0 0 auto;flex-wrap:nowrap;height:calc(48px + env(safe-area-inset-top,0px));min-height:48px;padding:0 6px 0 10px;padding-top:env(safe-area-inset-top,0px);gap:6px;align-items:center}
+  .logo{font-size:13px;letter-spacing:.08em;gap:6px;order:1;flex:0 1 auto;min-width:0}
+  .zlogo{width:28px;height:28px}
+  .status{order:2;flex:0 0 8px;width:8px;height:8px;min-width:8px;margin:0 2px 0 4px;padding:0;border-radius:50%;background:#8a948d;font-size:0;line-height:0;color:transparent;overflow:hidden;text-indent:0;box-shadow:0 0 0 3px #8a948d55}
+  .status.is-live{background:var(--green);box-shadow:0 0 0 4px #1fd76044;animation:livepulse 2s ease-in-out infinite}
+  @keyframes livepulse{0%,100%{box-shadow:0 0 0 3px #1fd76033}50%{box-shadow:0 0 0 6px #1fd76022}}
+  #tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;order:unset;margin:0;width:100%;height:calc(48px + env(safe-area-inset-bottom,0px));min-height:48px;padding:4px 6px env(safe-area-inset-bottom,0px);background:var(--bar);border-top:1px solid var(--line);overflow:visible;gap:2px;justify-content:space-around;flex:none;-webkit-overflow-scrolling:touch}
+  #tabs button{flex:1 1 0;min-width:0;min-height:40px;padding:8px 4px;font-size:13px}
+  .modes{margin-left:0;width:100%;justify-content:space-between;gap:6px}
   .modes button{flex:1 1 0;min-height:40px;padding:8px 10px;font-size:13px}
-  .search{order:5;flex:1 1 0;margin-left:0;min-height:40px;min-width:0;width:auto;font-size:16px;padding:8px 12px}
-  .sel{order:6;flex:0 0 auto;max-width:42%}
-  .strip{flex:0 0 auto;height:auto;min-height:44px;flex-wrap:wrap;justify-content:flex-start;overflow:visible;padding:6px 12px;gap:8px;white-space:normal}
-  .strip .acad,.strip>b{display:none}
-  .strip>a{font-size:13px}
-  .social{margin-left:0;flex-wrap:wrap;gap:6px}
-  .social a{min-height:40px;min-width:40px;justify-content:center;padding:8px}
+  .search{display:none;position:absolute;left:8px;right:92px;top:calc(6px + env(safe-area-inset-top,0px));height:36px;margin:0;width:auto;min-width:0;min-height:36px;z-index:8;font-size:16px;padding:8px 12px}
+  body.search-open .search{display:block}
+  body.search-open .logo,body.search-open .status,body.search-open .sel{visibility:hidden}
+  .sel{order:3;flex:0 0 auto;max-width:none;min-height:32px;min-width:0;padding:6px 6px;font-size:12px;margin-left:auto}
+  .strip{height:auto;min-height:0;flex-wrap:wrap;flex-direction:column;align-items:flex-start;justify-content:flex-start;overflow:visible;padding:12px 0 0;gap:10px;white-space:normal;background:transparent;border:0}
+  .strip>b,.strip .acad{display:block}
+  .strip>a{font-size:14px}
+  .social{flex:0 0 24px;height:24px;margin:0;padding:0 8px;justify-content:center;align-items:center;flex-wrap:nowrap;gap:10px;background:#0e110f;border-bottom:1px solid var(--line);overflow:hidden}
+  .social a{min-height:0;min-width:0;width:24px;height:24px;padding:2px;justify-content:center;background:transparent;border:0;border-radius:0;transform:none}
+  .social a:hover{transform:none;background:transparent;opacity:.85}
   .social a span{display:none}
   .social svg{width:18px;height:18px}
   canvas{flex:1 1 auto;width:100%;height:auto;min-height:0;touch-action:none}
-  #card{left:12px!important;right:12px;width:auto;max-width:calc(100vw - 24px);bottom:16px;top:auto!important;max-height:min(70dvh,calc(100dvh - 150px));overflow-y:auto;box-sizing:border-box}
+  #card{left:12px!important;right:12px;width:auto;max-width:calc(100vw - 24px);bottom:calc(16px + 48px + env(safe-area-inset-bottom,0px));top:auto!important;max-height:min(70dvh,calc(100dvh - 200px));overflow-y:auto;box-sizing:border-box}
   #card .grid span,#card .foot{font-size:12px}
   #card .x{min-width:40px;min-height:40px}
-  #fight{top:auto;bottom:12px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 24px);box-sizing:border-box;font-size:12px;flex-wrap:wrap;justify-content:center;padding:8px 12px;white-space:normal;gap:6px}
+  #fight{top:auto;bottom:calc(8px + 48px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);max-width:calc(100vw - 16px);box-sizing:border-box;font-size:11px;flex-wrap:nowrap;justify-content:center;align-items:center;padding:5px 10px;white-space:nowrap;overflow:hidden;gap:6px}
   #fight span{white-space:nowrap}
-  body:has(#fight[style*="display: flex"]) #card{bottom:72px}
+  body:has(#fight[style*="display: flex"]) #card{bottom:calc(64px + 48px + env(safe-area-inset-bottom,0px))}
+  .mob-only{display:inline-flex}
+  .icon-btn{display:inline-flex;order:4}
+  #searchBtn{order:4}
+  #menuBtn{order:5}
+  .menu-backdrop{display:none;position:fixed;inset:0;background:#0008;z-index:15}
+  body.menu-open .menu-backdrop{display:block}
+  .menu-backdrop{top:calc(48px + 24px + env(safe-area-inset-top,0px))}
+  .mobile-sheet{display:none;position:fixed;top:calc(48px + 24px + env(safe-area-inset-top,0px));left:0;right:0;z-index:16;background:#141815ee;border-bottom:1px solid var(--line);padding:14px 14px 16px;box-shadow:0 18px 40px #000a;max-height:calc(100dvh - 48px - 24px - 48px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch}
+  body.menu-open .mobile-sheet{display:block}
+  .sheet-label{display:block;font-size:11px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0 0 8px}
+  #installBtn{min-height:40px;padding:8px 14px;margin-left:0}
 }
 #installBtn{display:none;align-items:center;gap:6px;background:var(--green);color:#04150a;border:0;border-radius:999px;padding:5px 12px;font:800 12px Inter,system-ui,sans-serif;cursor:pointer;margin-left:8px}
 #installBtn.show{display:inline-flex}
 #installBtn:hover{filter:brightness(1.08)}
-@media (max-width:760px){#installBtn{min-height:40px;padding:8px 14px;margin-left:0}}
 </style>
 </head>
 <body>
@@ -169,8 +187,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <option value="9">801 – 900</option>
     <option value="10">901 – 1000</option>
   </select>
-  <input class="search" id="q" placeholder="🔍 Search coin…">
+  <input class="search" id="q" placeholder="🔍 Search coin…" type="search" enterkeyhint="search" autocomplete="off">
   <span class="status" id="status">Loading…</span>
+  <button type="button" class="icon-btn mob-only" id="searchBtn" aria-label="Search coins" aria-controls="q" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+  </button>
+  <button type="button" class="icon-btn mob-only" id="menuBtn" aria-label="Menu and settings" aria-controls="mobileSheet" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+  </button>
 </header>
 <div class="strip"><b>ZAKARIYA ACADEMY</b> <span class="acad">📚 Learn crypto in Somali</span> <a href="https://zakariyaacademy.com" target="_blank" rel="noopener">zakariyaacademy.com →</a>
   <button id="installBtn" type="button" aria-label="Install Zaki Bubble app">⬇ Install app</button>
@@ -183,6 +207,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="li" href="https://be.linkedin.com/in/zakariyasharif" target="_blank" rel="noopener" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5V9.5h3V19zM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.7 13 12.7 14.3V19h-3V9.5h2.8v1.3h.1a3.1 3.1 0 0 1 2.8-1.5c3 0 3.6 2 3.6 4.6V19z"/></svg><span>LinkedIn</span></a>
     <a href="https://linktr.ee/Official.zakariya" target="_blank" rel="noopener" title="All links">🔗<span>All links</span></a>
   </nav>
+</div>
+<div id="menuBackdrop" class="menu-backdrop" hidden></div>
+<div id="mobileSheet" class="mobile-sheet" hidden>
+  <p class="sheet-label">Layout and links</p>
 </div>
 <div id="fight"></div>
 <canvas id="c"></canvas>
@@ -222,7 +250,10 @@ let lastMsg = 0;
 const symOf = s => s.endsWith("USDT") ? s.slice(0,-4) : (s.endsWith("USD") ? s.slice(0,-3) : null);
 function setLive(label){
   liveOk = true;
-  document.getElementById('status').textContent = "🟢 LIVE" + label + " · " + new Date().toLocaleTimeString();
+  const st = document.getElementById('status');
+  st.textContent = "🟢 LIVE" + label + " · " + new Date().toLocaleTimeString();
+  st.title = st.textContent.replace(/^🟢\s*/, "");
+  st.classList.add("is-live");
   if (cardCoin && card.style.display === "block"){ const el = card.querySelector('.price'); if (el) el.textContent = fmtPrice(cardCoin.current_price); }
 }
 async function pollRest(force){
@@ -297,11 +328,13 @@ function sideRect(gain){
               : { x0: pad, x1: mid - pad, y0: top, y1: H - 10 };
 }
 function rectForBubble(b){ return mode === "split" ? sideRect(chg(b.c) >= 0) : viewRect(); }
-const PACK_GAP = 3, PACK_FILL = 0.62;
+const PACK_GAP = 3;
+const isPhone = () => window.matchMedia("(max-width:760px)").matches;
+const packFill = () => isPhone() ? 0.78 : 0.62;
 
 function scaleGroupToRect(group, rect){
   const bw = Math.max(1, rect.x1 - rect.x0), bh = Math.max(1, rect.y1 - rect.y0);
-  const avail = bw * bh * PACK_FILL;
+  const avail = bw * bh * packFill();
   if (!group.length || avail < 16) return;
   const maxR = Math.min(bw, bh) * 0.28;
   let sum = group.reduce((s,b)=>s + b.tr*b.tr, 0) * Math.PI;
@@ -435,11 +468,14 @@ function layout(fresh, doReseed){
   if (!W || !H){ W = cv.clientWidth; H = cv.clientHeight; if (!W || !H){ setTimeout(()=>layout(fresh), 300); return; } }
   const vals = coins.map(c => period === "mc" ? Math.sqrt(c.market_cap||1) : Math.pow(Math.abs(chg(c)), .75) + .4);
   const sum = vals.reduce((a,b)=>a+b,0);
-  const area = W*H*0.62;
+  const phone = isPhone();
+  const area = W*H*(phone ? 0.78 : 0.62);
+  const minR = phone ? 16 : 14;
+  const maxFrac = phone ? 0.26 : 0.22;
   const old = Object.fromEntries(bubbles.map(b=>[b.c.id,b]));
   if (mode === "float"){
     bubbles = coins.map((c,i)=>{
-      const r = Math.max(14, Math.min(Math.min(W,H)*0.22, Math.sqrt(area*vals[i]/sum/Math.PI)));
+      const r = Math.max(minR, Math.min(Math.min(W,H)*maxFrac, Math.sqrt(area*vals[i]/sum/Math.PI)));
       const o = !fresh && old[c.id];
       return { c, r, tr:r, hx: Math.random()*W, hy: Math.random()*H, x: o ? o.x : Math.random()*W, y: o ? o.y : Math.random()*H, vx: o?o.vx:(Math.random()-.5), vy: o?o.vy:(Math.random()-.5), dr: o ? o.dr : 0 };
     });
@@ -447,7 +483,7 @@ function layout(fresh, doReseed){
     return;
   }
   bubbles = coins.map((c,i)=>{
-    const r = Math.max(14, Math.min(Math.min(W,H)*0.22, Math.sqrt(area*vals[i]/sum/Math.PI)));
+    const r = Math.max(minR, Math.min(Math.min(W,H)*maxFrac, Math.sqrt(area*vals[i]/sum/Math.PI)));
     const o = !fresh && old[c.id];
     const rect = mode === "split" ? sideRect(chg(c) >= 0) : viewRect();
     const hx = (rect.x0 + rect.x1) / 2, hy = (rect.y0 + rect.y1) / 2;
@@ -695,9 +731,11 @@ async function load(){
     coins = data.filter(c => !["usdt","usdc","dai","fdusd","usde","usds","pyusd","tusd","usd1"].includes(c.symbol));
     coins.forEach(c => { c._cg = c.current_price; applyLive(c); });
     layout(bubbles.length === 0);
-    if (!liveOk) st.textContent = "Updated " + new Date().toLocaleTimeString() + " (delayed)";
+    if (!liveOk){ st.textContent = "Updated " + new Date().toLocaleTimeString() + " (delayed)"; st.title = st.textContent; st.classList.remove("is-live"); }
   }catch(err){
     st.textContent = "API limit hit, retrying…";
+    st.title = st.textContent;
+    st.classList.remove("is-live");
     setTimeout(load, 20000);
   }
 }
@@ -731,6 +769,63 @@ document.getElementById('modes').addEventListener('click', e=>{
 document.getElementById('page').addEventListener('change', ()=>{ bubbles = []; load(); });
 document.getElementById('q').addEventListener('input', e=>{ query = e.target.value.trim(); });
 
+(function mobileChrome(){
+  const mq = window.matchMedia("(max-width:760px)");
+  const header = document.querySelector("header");
+  const modes = document.getElementById("modes");
+  const strip = document.querySelector(".strip");
+  const sheet = document.getElementById("mobileSheet");
+  const backdrop = document.getElementById("menuBackdrop");
+  const sel = document.getElementById("page");
+  const search = document.getElementById("q");
+  const searchBtn = document.getElementById("searchBtn");
+  const menuBtn = document.getElementById("menuBtn");
+  const social = document.querySelector(".social");
+  function setOpen(cls, on){
+    document.body.classList.toggle(cls, on);
+    if (cls === "menu-open"){
+      menuBtn.setAttribute("aria-expanded", on ? "true" : "false");
+      sheet.hidden = !on;
+      backdrop.hidden = !on;
+    }
+    if (cls === "search-open"){
+      searchBtn.setAttribute("aria-expanded", on ? "true" : "false");
+      if (on){ try{ search.focus(); }catch(e){} }
+    }
+  }
+  function sync(){
+    if (mq.matches){
+      if (social && social.parentNode !== document.body) header.after(social);
+      if (modes.parentNode !== sheet) sheet.appendChild(modes);
+      if (strip.parentNode !== sheet) sheet.appendChild(strip);
+    } else {
+      setOpen("menu-open", false);
+      setOpen("search-open", false);
+      if (modes.parentNode !== header) header.insertBefore(modes, sel);
+      if (strip.parentNode === sheet) header.after(strip);
+      if (social && social.parentNode !== strip) strip.appendChild(social);
+    }
+  }
+  mq.addEventListener("change", sync);
+  sync();
+  searchBtn.addEventListener("click", ()=>{
+    const on = !document.body.classList.contains("search-open");
+    setOpen("menu-open", false);
+    setOpen("search-open", on);
+  });
+  menuBtn.addEventListener("click", ()=>{
+    const on = !document.body.classList.contains("menu-open");
+    setOpen("search-open", false);
+    setOpen("menu-open", on);
+  });
+  backdrop.addEventListener("click", ()=>{ setOpen("menu-open", false); setOpen("search-open", false); });
+  document.addEventListener("keydown", e=>{
+    if (e.key === "Escape"){ setOpen("menu-open", false); setOpen("search-open", false); search.blur(); }
+  });
+  modes.addEventListener("click", e=>{
+    if (e.target.closest && e.target.closest("button[data-mode]") && mq.matches) setOpen("menu-open", false);
+  });
+})();
 resize(); load(); loop(); connectLive();
 setInterval(pollRest, 5000); setTimeout(pollRest, 4000);
 setInterval(load, 90000);
